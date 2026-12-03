@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model StudentProfile {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  slug       String   @unique
+  isPublic   Boolean  @default(false)
+  isFeatured Boolean  @default(false)
+  hideSchool Boolean  @default(false)
+  hideEmail  Boolean  @default(true)
+  name       String
+  email      String?
+  school     String?
+  grade      String?
+  headline   String?
+  bio        String?
+  skills     String[] @default([])
+  subjects   String[] @default([])
+  projects   Json     @default("[]")
+  links      Json     @default("{}")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isPublic, isFeatured, updatedAt])
+}
