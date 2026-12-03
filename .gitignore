@@ -43,3 +43,8 @@ next-env.d.ts
 
 /lib/generated/prisma
 .clerk/
+
+# agent instructions
+AGENTS.md
+*agents*.md
+*AGENTS*.md
